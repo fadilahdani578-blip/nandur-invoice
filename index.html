@@ -3,240 +3,353 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111111">
-  <meta name="description" content="Nandur Invoice — buat dan kelola invoice dengan mudah.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Nandur Invoice</title>
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="Nandur Nuansa Invoice - aplikasi invoice sederhana">
+  <title>Nandur Nuansa Invoice</title>
   <style>
-    :root{--bg:#f5f5f3;--paper:#fff;--ink:#171717;--muted:#777;--line:#e8e8e5;--soft:#f0f0ed;--radius:18px}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-    button,input,textarea,select{font:inherit} button{cursor:pointer}
-    .app{max-width:760px;margin:auto;padding:18px 16px 100px}
-    header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 22px}
-    .brand{font-size:19px;font-weight:800;letter-spacing:-.7px}.brand span{font-weight:400;color:var(--muted)}
-    .tag{font-size:11px;color:#666;border:1px solid #ddd;border-radius:99px;padding:6px 9px;letter-spacing:.5px}
-    .hero{background:#151515;color:#fff;border-radius:22px;padding:22px;margin-bottom:20px}
-    .eyebrow{font-size:11px;letter-spacing:1.7px;color:#aaa;text-transform:uppercase}
-    .hero h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:9px 0 7px}
-    .hero p{margin:0;color:#bbb;font-size:13px}
-    .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-    .stat{background:#252525;border-radius:13px;padding:12px}.stat small{display:block;color:#aaa;font-size:11px;margin-bottom:5px}.stat strong{font-size:18px}
-    .tabs{display:flex;gap:8px;margin:0 0 17px}
-    .tab{border:1px solid var(--line);background:var(--paper);padding:10px 15px;border-radius:99px;color:#555;font-size:13px}
-    .tab.active{background:#171717;color:#fff;border-color:#171717}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 1px 12px}
-    h2{font-size:18px;margin:0;letter-spacing:-.4px}
-    .muted{color:var(--muted);font-size:12px}
-    .btn{border:0;border-radius:12px;background:#171717;color:#fff;padding:12px 16px;font-weight:650;font-size:13px}
-    .btn.secondary{background:#eee;color:#171717}.btn.outline{background:transparent;border:1px solid #ddd;color:#222}
-    .btn.danger{background:#fff0f0;color:#a22}
-    .btn.full{width:100%}
-    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-    .invoice-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
-    .invoice-row strong{font-size:14px}.invoice-row .amount{font-weight:750;white-space:nowrap}
-    .invoice-meta{font-size:12px;color:var(--muted);margin-top:5px}
-    .status{display:inline-block;border-radius:99px;background:#efefec;padding:5px 8px;font-size:10px;color:#555;margin-top:8px}
-    .status.paid{background:#e8f3eb;color:#27613b}
-    label{display:block;font-size:12px;font-weight:650;margin:13px 0 6px}
-    input,textarea{width:100%;border:1px solid #deded9;border-radius:11px;background:#fff;padding:12px;color:#171717;outline:none}
-    input:focus,textarea:focus{border-color:#777} textarea{min-height:75px;resize:vertical}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .item{background:#f7f7f5;border:1px solid #eee;border-radius:13px;padding:12px;margin:10px 0}
-    .item-grid{display:grid;grid-template-columns:1fr 80px;gap:8px}
-    .item-grid input{padding:10px}
-    .summary{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-    .sumrow{display:flex;justify-content:space-between;margin:8px 0;font-size:13px}
-    .sumrow.total{font-size:17px;font-weight:800;padding-top:8px}
-    .preview{background:#fff;border:1px solid #e5e5e5;border-radius:3px;padding:22px;color:#111}
-    .preview-top{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #171717;padding-bottom:16px}
-    .preview h3{font-size:24px;margin:0 0 4px}.preview .inv-title{font-size:20px;font-weight:800;letter-spacing:1px}
-    .preview table{width:100%;border-collapse:collapse;margin-top:22px;font-size:12px}
-    .preview th{text-align:left;background:#f2f2f0;padding:9px}.preview td{padding:10px 9px;border-bottom:1px solid #eee}
-    .preview td:last-child,.preview th:last-child{text-align:right}
-    .preview-foot{font-size:11px;color:#666;margin-top:22px;white-space:pre-wrap}
-    .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-    .empty{text-align:center;padding:34px 14px;color:#777;font-size:13px}
-    .hidden{display:none!important}
-    .bottom-note{text-align:center;color:#999;font-size:11px;padding:22px 0}
-    .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#171717;color:#fff;padding:11px 16px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10;white-space:nowrap}
-    .toast.show{opacity:1}
-    @media(min-width:600px){.app{padding:28px 24px 60px}.hero{padding:28px}.hero h1{font-size:34px}}
-    @media print{
-      body{background:#fff}.app,header,.hero,.tabs,.section-head,.form-area,.bottom-note,.toast,.no-print{display:none!important}
-      #printRoot{display:block!important}
-      @page{size:A4;margin:18mm}
-    }
+    :root{--ink:#17251d;--muted:#68746d;--line:#e5e9e5;--paper:#fff;--bg:#f4f6f3;--green:#234c35;--soft:#eaf1eb;--danger:#a33b35}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{background:var(--ink);color:#fff;padding:24px 18px 22px}
+    .head{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:700;letter-spacing:.35px}.sub{font-size:12px;color:#cbd6ce;margin-top:4px}
+    main{max-width:900px;margin:20px auto;padding:0 14px 44px}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px;box-shadow:0 3px 14px #17251d08}
+    h2{font-size:15px;margin:0 0 14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:0 0 6px}
+    input,textarea,select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid #dce3dd;border-radius:10px;padding:11px 12px;outline:none}
+    input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #234c3514}
+    textarea{min-height:76px;resize:vertical}
+    .field{min-width:0}.wide{grid-column:1/-1}
+    .items-head,.item-row{display:grid;grid-template-columns:minmax(0,1fr) 76px 112px 34px;gap:7px;align-items:center}
+    .items-head{font-size:11px;color:var(--muted);padding:0 2px 7px}
+    .item-row{margin-bottom:8px}
+    .item-row input{padding:10px 8px;font-size:13px}
+    .remove{height:38px;border:0;border-radius:9px;background:#f8eae8;color:var(--danger);font-size:19px}
+    button{border:0;border-radius:11px;padding:12px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .primary{background:var(--green);color:#fff}.secondary{background:var(--soft);color:var(--green)}
+    .plain{background:#f0f2ef;color:var(--ink)}.danger{background:#f8eae8;color:var(--danger)}
+    .actions{display:flex;flex-wrap:wrap;gap:8px}
+    .add{margin-top:4px}
+    .totals{margin-left:auto;max-width:330px}
+    .total-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:var(--muted);font-size:13px}
+    .total-line strong{color:var(--ink)}
+    .grand{border-top:1px solid var(--line);margin-top:5px;padding-top:13px;font-size:17px;color:var(--ink);font-weight:800}
+    .muted{font-size:12px;color:var(--muted);line-height:1.5}
+    .saved-list{display:grid;gap:8px}
+    .saved{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);padding:11px;border-radius:11px}
+    .saved strong{font-size:13px}.saved small{display:block;color:var(--muted);margin-top:3px}
+    .saved-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .saved-actions button{padding:8px 10px;font-size:11px}
+    .status{font-size:12px;color:var(--green);min-height:18px;margin-top:8px}
+    @media(max-width:560px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.items-head,.item-row{grid-template-columns:minmax(0,1fr) 58px 88px 32px;gap:5px}.panel{padding:14px}.head{align-items:flex-start}}
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<div class="app">
-  <header><div class="brand">NANDUR <span>INVOICE</span></div><div class="tag">WORKSPACE</div></header>
-  <section class="hero">
-    <div class="eyebrow">Simple billing workspace</div>
-    <h1>Kelola invoice.<br>Lebih praktis.</h1>
-    <p>Buat tagihan, catat pembayaran, dan kirim ke klien.</p>
-    <div class="stats">
-      <div class="stat"><small>Total invoice</small><strong id="statCount">0</strong></div>
-      <div class="stat"><small>Total belum dibayar</small><strong id="statDue">Rp0</strong></div>
+<header><div class="head"><div><div class="brand">NANDUR NUANSA</div><div class="sub">Invoice sederhana, rapi, dan praktis.</div></div><div style="font-size:11px;color:#cbd6ce">PERSONAL</div></div></header>
+<main>
+  <section class="panel">
+    <h2>Informasi invoice</h2>
+    <div class="grid">
+      <div class="field"><label for="number">Nomor invoice</label><input id="number" autocomplete="off"></div>
+      <div class="field"><label for="date">Tanggal invoice</label><input id="date" type="date"></div>
+      <div class="field"><label for="client">Nama klien</label><input id="client" placeholder="Nama klien"></div>
+      <div class="field"><label for="phone">WhatsApp klien</label><input id="phone" inputmode="tel" placeholder="Contoh: 081234567890"></div>
+      <div class="field"><label for="due">Batas pembayaran</label><input id="due" type="date"></div>
+      <div class="field"><label for="business">Nama usaha</label><input id="business" value="Nandur Nuansa"></div>
     </div>
   </section>
-  <nav class="tabs no-print">
-    <button class="tab active" data-tab="list">Invoice</button>
-    <button class="tab" data-tab="settings">Pengaturan</button>
-  </nav>
-  <main id="listView">
-    <div class="section-head"><div><h2>Daftar invoice</h2><div class="muted">Invoice tersimpan di perangkat ini</div></div><button class="btn" id="newBtn">+ Buat baru</button></div>
-    <div id="invoiceList"></div>
-  </main>
-  <main id="formView" class="hidden">
-    <div class="section-head"><div><h2 id="formHeading">Buat invoice</h2><div class="muted">Isi detail tagihan klien</div></div><button class="btn secondary" id="backBtn">Kembali</button></div>
-    <div class="card form-area">
-      <div class="grid">
-        <div><label>Nomor invoice</label><input id="fNumber" placeholder="ND-001"></div>
-        <div><label>Tanggal</label><input id="fDate" type="date"></div>
-      </div>
-      <label>Nama klien</label><input id="fClient" placeholder="Nama pelanggan / instansi">
-      <label>Kontak klien (opsional)</label><input id="fPhone" placeholder="08xxxxxxxxxx" inputmode="tel">
-      <label>Alamat / keterangan klien</label><input id="fAddress" placeholder="Alamat atau nama acara">
-      <div class="section-head"><h2>Rincian layanan</h2><button class="btn secondary" id="addItem">+ Tambah</button></div>
-      <div id="items"></div>
-      <div class="grid">
-        <div><label>Diskon (Rp)</label><input id="fDiscount" type="number" min="0" value="0"></div>
-        <div><label>DP / dibayar (Rp)</label><input id="fPaid" type="number" min="0" value="0"></div>
-      </div>
-      <label>Catatan</label><textarea id="fNotes" placeholder="Terima kasih telah mempercayakan momen Anda kepada Nandur."></textarea>
-      <div class="summary" id="formSummary"></div>
-      <button class="btn full" id="saveBtn" style="margin-top:15px">Simpan invoice</button>
+
+  <section class="panel">
+    <h2>Rincian layanan</h2>
+    <div class="items-head"><span>Deskripsi</span><span>Jumlah</span><span>Harga (Rp)</span><span></span></div>
+    <div id="items"></div>
+    <button class="secondary add" id="addItem" type="button">＋ Tambah layanan</button>
+  </section>
+
+  <section class="panel">
+    <h2>Pembayaran</h2>
+    <div class="grid">
+      <div class="field"><label for="discount">Diskon (Rp)</label><input id="discount" type="number" min="0" value="0" inputmode="numeric"></div>
+      <div class="field"><label for="paid">Sudah dibayar (Rp)</label><input id="paid" type="number" min="0" value="0" inputmode="numeric"></div>
+      <div class="field wide"><label for="notes">Catatan</label><textarea id="notes" placeholder="Terima kasih telah menggunakan jasa Nandur."></textarea></div>
     </div>
-    <div id="previewCard" class="card hidden">
-      <div class="section-head"><h2>Preview invoice</h2><span class="muted">Siap dibagikan</span></div>
-      <div id="previewContent" class="preview"></div>
-      <div class="actions no-print"><button class="btn" id="pdfBtn">Simpan PDF</button><button class="btn secondary" id="waBtn">WhatsApp</button></div>
+    <div class="totals">
+      <div class="total-line"><span>Subtotal</span><strong id="subtotal">Rp0</strong></div>
+      <div class="total-line"><span>Diskon</span><strong id="discountText">Rp0</strong></div>
+      <div class="total-line"><span>Total</span><strong id="total">Rp0</strong></div>
+      <div class="total-line"><span>Sudah dibayar</span><strong id="paidText">Rp0</strong></div>
+      <div class="total-line grand"><span>Sisa pembayaran</span><span id="remaining">Rp0</span></div>
     </div>
-  </main>
-  <main id="settingsView" class="hidden">
-    <div class="section-head"><div><h2>Pengaturan usaha</h2><div class="muted">Identitas yang tampil di invoice</div></div></div>
-    <div class="card">
-      <label>Nama usaha</label><input id="sName" value="Nandur">
-      <label>Nomor WhatsApp usaha</label><input id="sPhone" placeholder="08xxxxxxxxxx" inputmode="tel">
-      <label>Alamat / Instagram (opsional)</label><input id="sInfo" placeholder="@nandur atau alamat usaha">
-      <label>Catatan default</label><textarea id="sNotes">Terima kasih telah mempercayakan momen Anda kepada Nandur.</textarea>
-      <button class="btn full" id="saveSettings" style="margin-top:15px">Simpan pengaturan</button>
+  </section>
+
+  <section class="panel">
+    <h2>Aksi invoice</h2>
+    <div class="actions">
+      <button class="primary" id="save" type="button">Simpan invoice</button>
+      <button class="secondary" id="pdf" type="button">Simpan PDF</button>
+      <button class="secondary" id="whatsapp" type="button">Bagikan WhatsApp</button>
+      <button class="plain" id="reset" type="button">Invoice baru</button>
     </div>
-    <div class="card">
-      <strong>Data & privasi</strong>
-      <p class="muted">Data invoice disimpan secara lokal di browser pada perangkat ini. Hapus data situs/browser dapat menghapus invoice. Buat cadangan secara berkala.</p>
-      <button class="btn outline full" id="exportData">Ekspor cadangan data (JSON)</button>
-      <label class="btn secondary full" for="importFile" style="text-align:center;display:block;margin-top:9px">Impor cadangan data</label><input id="importFile" type="file" accept="application/json" class="hidden">
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <p class="muted">Data invoice disimpan di penyimpanan browser pada perangkat ini. Ekspor backup secara berkala agar data tidak hilang jika data situs terhapus.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Invoice tersimpan</h2>
+    <div class="actions" style="margin-bottom:12px">
+      <button class="plain" id="backup" type="button">Unduh backup data</button>
+      <button class="plain" id="restore" type="button">Pulihkan backup</button>
+      <input id="restoreFile" type="file" accept="application/json,.json" hidden>
     </div>
-  </main>
-  <div class="bottom-note">NANDUR INVOICE · Simple, neat, practical.</div>
-</div>
-<div id="printRoot" class="hidden"></div>
-<div class="toast" id="toast"></div>
+    <div id="savedList" class="saved-list"><p class="muted">Belum ada invoice tersimpan.</p></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const money=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
-const today=()=>new Date().toISOString().slice(0,10);
-let invoices=JSON.parse(localStorage.getItem('nandur_invoices')||'[]');
-let settings=JSON.parse(localStorage.getItem('nandur_settings')||'{"name":"Nandur","phone":"","info":"","notes":"Terima kasih telah mempercayakan momen Anda kepada Nandur."}');
-let current=null, editingId=null;
-function persist(){localStorage.setItem('nandur_invoices',JSON.stringify(invoices));renderList()}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
-function setTab(tab){
- document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
- $('listView').classList.toggle('hidden',tab!=='list');$('formView').classList.add('hidden');$('settingsView').classList.toggle('hidden',tab!=='settings');
-}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-function calc(inv){let sub=inv.items.reduce((a,x)=>a+(+x.qty||0)*(+x.price||0),0),discount=Math.min(sub,+inv.discount||0),total=sub-discount,paid=Math.min(total,+inv.paid||0);return{sub,discount,total,paid,due:total-paid}}
-function renderList(){
- $('statCount').textContent=invoices.length;
- $('statDue').textContent=money(invoices.reduce((a,x)=>a+calc(x).due,0));
- $('invoiceList').innerHTML=invoices.length?invoices.slice().sort((a,b)=>b.created-b.created).map(inv=>{let c=calc(inv);return `<article class="card"><div class="invoice-row"><div><strong>${esc(inv.number)}</strong><div class="invoice-meta">${esc(inv.client||'Tanpa nama klien')} · ${esc(inv.date||'')}</div><span class="status ${c.due===0?'paid':''}">${c.due===0?'Lunas':'Belum lunas'}</span></div><div style="text-align:right"><div class="amount">${money(c.total)}</div><div class="invoice-meta">Sisa ${money(c.due)}</div></div></div><div class="actions"><button class="btn secondary" onclick="openInvoice('${inv.id}')">Lihat / Edit</button><button class="btn outline" onclick="quickShare('${inv.id}')">Bagikan</button></div></article>`}).join(''):'<div class="card empty">Belum ada invoice.<br>Buat invoice pertama untuk mulai mencatat tagihan.</div>';
-}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function newInvoice(){
- editingId=null;current={id:crypto.randomUUID(),number:'ND-'+String(invoices.length+1).padStart(3,'0'),date:today(),client:'',phone:'',address:'',items:[{name:'Jasa Fotografi',qty:1,price:0}],discount:0,paid:0,notes:settings.notes||'',created:Date.now()};
- fillForm();$('formHeading').textContent='Buat invoice';$('previewCard').classList.add('hidden');$('listView').classList.add('hidden');$('settingsView').classList.add('hidden');$('formView').classList.remove('hidden');
-}
-function openInvoice(id){current=JSON.parse(JSON.stringify(invoices.find(x=>x.id===id)));if(!current)return;editingId=id;fillForm();$('formHeading').textContent='Edit invoice';$('previewCard').classList.remove('hidden');updatePreview();$('listView').classList.add('hidden');$('settingsView').classList.add('hidden');$('formView').classList.remove('hidden')}
-function fillForm(){
- $('fNumber').value=current.number;$('fDate').value=current.date;$('fClient').value=current.client;$('fPhone').value=current.phone||'';$('fAddress').value=current.address||'';$('fDiscount').value=current.discount||0;$('fPaid').value=current.paid||0;$('fNotes').value=current.notes||'';
- renderItems();updateSummary();
-}
-function renderItems(){
- $('items').innerHTML=current.items.map((x,i)=>`<div class="item"><div class="item-grid"><div><label>Nama layanan</label><input data-i="${i}" data-k="name" value="${esc(x.name)}" placeholder="Contoh: Dokumentasi acara"></div><div><label>Jumlah</label><input data-i="${i}" data-k="qty" type="number" min="0" value="${x.qty}"></div></div><div class="item-grid"><div><label>Harga satuan (Rp)</label><input data-i="${i}" data-k="price" type="number" min="0" value="${x.price}"></div><div style="display:flex;align-items:end"><button class="btn danger" style="width:100%;padding:10px" data-remove="${i}">Hapus</button></div></div></div>`).join('');
- $('items').querySelectorAll('input').forEach(el=>el.oninput=()=>{let i=+el.dataset.i,k=el.dataset.k;current.items[i][k]=k==='name'?el.value:(+el.value||0);updateSummary()});
- $('items').querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{if(current.items.length===1){toast('Minimal satu rincian layanan');return}current.items.splice(+el.dataset.remove,1);renderItems();updateSummary()});
-}
-function updateSummary(){Object.assign(current,{number:$('fNumber').value,date:$('fDate').value,client:$('fClient').value,phone:$('fPhone').value,address:$('fAddress').value,discount:+$('fDiscount').value||0,paid:+$('fPaid').value||0,notes:$('fNotes').value});let c=calc(current);$('formSummary').innerHTML=`<div class="sumrow"><span>Subtotal</span><b>${money(c.sub)}</b></div><div class="sumrow"><span>Diskon</span><b>−${money(c.discount)}</b></div><div class="sumrow total"><span>Total</span><span>${money(c.total)}</span></div><div class="sumrow"><span>Sudah dibayar</span><b>${money(c.paid)}</b></div><div class="sumrow"><span>Sisa pembayaran</span><b>${money(c.due)}</b></div>`}
-['fNumber','fDate','fClient','fPhone','fAddress','fDiscount','fPaid','fNotes'].forEach(id=>$(id).addEventListener('input',()=>{updateSummary();if(!$('previewCard').classList.contains('hidden'))updatePreview()}));
-$('addItem').onclick=()=>{current.items.push({name:'',qty:1,price:0});renderItems();updateSummary()};
-function snapshot(){updateSummary();return JSON.parse(JSON.stringify(current))}
-$('saveBtn').onclick=()=>{current=snapshot();if(!current.client.trim()){toast('Isi nama klien terlebih dahulu');return}if(!current.items.some(x=>x.name.trim())){toast('Isi minimal satu layanan');return}let idx=invoices.findIndex(x=>x.id===current.id);if(idx>=0)invoices[idx]=current;else invoices.push(current);persist();$('previewCard').classList.remove('hidden');updatePreview();toast('Invoice berhasil disimpan')};
-function previewHTML(inv){
- let c=calc(inv),rows=inv.items.filter(x=>x.name.trim()).map(x=>`<tr><td>${esc(x.name)}<br><span style="color:#777">${x.qty} × ${money(x.price)}</span></td><td>${money(x.qty*x.price)}</td></tr>`).join('');
- return `<div class="preview-top"><div><h3>${esc(settings.name||'Nandur')}</h3><div style="font-size:11px;color:#666">${esc(settings.info||'')}</div>${settings.phone?`<div style="font-size:11px;color:#666">${esc(settings.phone)}</div>`:''}</div><div style="text-align:right"><div class="inv-title">INVOICE</div><div style="font-size:11px;color:#666">${esc(inv.number)}</div><div style="font-size:11px;color:#666">${esc(inv.date)}</div></div></div><div style="margin-top:18px;font-size:12px"><b>DITAGIHKAN KEPADA</b><div style="margin-top:5px">${esc(inv.client)}</div><div style="color:#666">${esc(inv.phone||'')}</div><div style="color:#666">${esc(inv.address||'')}</div></div><table><thead><tr><th>Deskripsi</th><th>Jumlah</th></tr></thead><tbody>${rows}</tbody></table><div style="width:min(100%,270px);margin:15px 0 0 auto"><div class="sumrow"><span>Subtotal</span><b>${money(c.sub)}</b></div><div class="sumrow"><span>Diskon</span><b>−${money(c.discount)}</b></div><div class="sumrow total"><span>Total</span><span>${money(c.total)}</span></div><div class="sumrow"><span>DP / dibayar</span><b>${money(c.paid)}</b></div><div class="sumrow" style="font-weight:800"><span>Sisa</span><b>${money(c.due)}</b></div></div><div class="preview-foot">${esc(inv.notes||'')}\n\n${esc(settings.name||'Nandur')} · ${esc(settings.info||'')}</div>`;
-}
-function updatePreview(){let inv=snapshot();$('previewContent').innerHTML=previewHTML(inv)}
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORAGE_KEY = 'nandur_invoice_v1';
+  let currentId = null;
+  let items = [];
 
-$('pdfBtn').onclick=()=>{
-  const inv=snapshot();
-  const w=window.open('','_blank');
+  const rupiah = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
+  const today = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  };
+  const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const getInvoices = () => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  };
+  const setStatus = msg => $('status').textContent = msg;
 
-  if(!w){
-    toast('Izinkan pembukaan halaman baru');
-    return;
+  function newNumber(){
+    const d = today().replaceAll('-','');
+    return `ND-${d}-${String(Date.now()).slice(-4)}`;
   }
-
-  w.document.open();
-  w.document.write(`
-    <!DOCTYPE html>
-    <html lang="id">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>Invoice ${esc(inv.number)}</title>
-      <style>
-        body{
-          font-family:Arial,sans-serif;
-          padding:24px;
-          color:#171717;
-          background:white;
-        }
-        .preview{max-width:760px;margin:auto}
-        @media print{
-          @page{size:A4;margin:18mm}
-          body{padding:0}
-        }
-      </style>
-    </head>
-    <body>
-      <div class="preview">
-        ${previewHTML(inv)}
-      </div>
-      <script>
-        window.onload=()=>{
-          setTimeout(()=>window.print(),500);
-        };
-      <\/script>
-    </body>
-    </html>
-  `);
-  w.document.close();
-};
-
-function shareText(inv){let c=calc(inv);return `Halo ${inv.client||''}, berikut invoice dari ${settings.name||'Nandur'}.\n\nNomor: ${inv.number}\nTanggal: ${inv.date}\nTotal: ${money(c.total)}\nDibayar: ${money(c.paid)}\nSisa pembayaran: ${money(c.due)}\n\n${inv.items.map(x=>`• ${x.name} (${x.qty} x ${money(x.price)})`).join('\n')}\n\n${inv.notes||''}`}
-async function shareInvoice(inv){let msg=shareText(inv);if(inv.phone){let phone=inv.phone.replace(/\D/g,'').replace(/^0/,'62');window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank')}else if(navigator.share){try{await navigator.share({title:'Invoice '+inv.number,text:msg})}catch(e){}}else{window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}}
-$('waBtn').onclick=()=>shareInvoice(snapshot());
-window.openInvoice=openInvoice;window.quickShare=id=>{let inv=invoices.find(x=>x.id===id);if(inv)shareInvoice(inv)};
-$('newBtn').onclick=newInvoice;$('backBtn').onclick=()=>{setTab('list');renderList()};
-function loadSettings(){$('sName').value=settings.name||'';$('sPhone').value=settings.phone||'';$('sInfo').value=settings.info||'';$('sNotes').value=settings.notes||''}
-$('saveSettings').onclick=()=>{settings={name:$('sName').value,phone:$('sPhone').value,info:$('sInfo').value,notes:$('sNotes').value};localStorage.setItem('nandur_settings',JSON.stringify(settings));toast('Pengaturan disimpan')};
-$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify({invoices,settings},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nandur-invoice-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.invoices))throw 0;invoices=d.invoices;settings=d.settings||settings;localStorage.setItem('nandur_settings',JSON.stringify(settings));persist();loadSettings();toast('Cadangan berhasil diimpor')}catch(err){toast('File cadangan tidak valid')}e.target.value=''};
-$('fDate').value=today();loadSettings();renderList();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  function addItemRow(data={description:'',qty:1,price:0}){
+    const row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML = `<input class="desc" aria-label="Deskripsi layanan" placeholder="Contoh: Dokumentasi acara" value="${safe(data.description)}">
+      <input class="qty" aria-label="Jumlah" type="number" min="1" step="1" inputmode="numeric" value="${Number(data.qty)||1}">
+      <input class="price" aria-label="Harga" type="number" min="0" inputmode="numeric" value="${Number(data.price)||0}">
+      <button class="remove" type="button" aria-label="Hapus layanan">×</button>`;
+    row.querySelectorAll('input').forEach(el => el.addEventListener('input', calculate));
+    row.querySelector('.remove').addEventListener('click', () => {
+      row.remove();
+      if (!$('items').children.length) addItemRow();
+      calculate();
+    });
+    $('items').appendChild(row);
+    calculate();
+  }
+  function readItems(){
+    return [...$('items').querySelectorAll('.item-row')].map(row => ({
+      description:row.querySelector('.desc').value.trim(),
+      qty:Math.max(1,Number(row.querySelector('.qty').value)||1),
+      price:Math.max(0,Number(row.querySelector('.price').value)||0)
+    }));
+  }
+  function calculate(){
+    const subtotal = readItems().reduce((sum,x)=>sum+x.qty*x.price,0);
+    const discount = Math.max(0,Number($('discount').value)||0);
+    const total = Math.max(0,subtotal-discount);
+    const paid = Math.max(0,Number($('paid').value)||0);
+    $('subtotal').textContent=rupiah(subtotal);
+    $('discountText').textContent=rupiah(discount);
+    $('total').textContent=rupiah(total);
+    $('paidText').textContent=rupiah(paid);
+    $('remaining').textContent=rupiah(Math.max(0,total-paid));
+    return {subtotal,discount,total,paid,remaining:Math.max(0,total-paid)};
+  }
+  function snapshot(){
+    const totals=calculate();
+    return {
+      id:currentId || `inv-${Date.now()}`,
+      number:$('number').value.trim() || newNumber(),
+      date:$('date').value,
+      due:$('due').value,
+      client:$('client').value.trim(),
+      phone:$('phone').value.trim(),
+      business:$('business').value.trim() || 'Nandur Nuansa',
+      items:readItems(),
+      discount:totals.discount,
+      paid:totals.paid,
+      notes:$('notes').value.trim(),
+      ...totals,
+      updatedAt:new Date().toISOString()
+    };
+  }
+  function loadInvoice(inv){
+    currentId=inv.id || null;
+    $('number').value=inv.number || newNumber();
+    $('date').value=inv.date || today();
+    $('due').value=inv.due || '';
+    $('client').value=inv.client || '';
+    $('phone').value=inv.phone || '';
+    $('business').value=inv.business || 'Nandur Nuansa';
+    $('discount').value=inv.discount || 0;
+    $('paid').value=inv.paid || 0;
+    $('notes').value=inv.notes || '';
+    $('items').innerHTML='';
+    (inv.items?.length ? inv.items : [{description:'',qty:1,price:0}]).forEach(addItemRow);
+    calculate();
+    setStatus('Invoice dimuat.');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function saveInvoice(){
+    const inv=snapshot();
+    if(!inv.client){setStatus('Isi nama klien terlebih dahulu.');$('client').focus();return;}
+    const all=getInvoices();
+    const idx=all.findIndex(x=>x.id===inv.id);
+    if(idx>=0) all[idx]=inv; else all.unshift(inv);
+    try{
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(all));
+      currentId=inv.id;
+      renderSaved();
+      setStatus('Invoice berhasil disimpan di perangkat ini.');
+    }catch(e){setStatus('Penyimpanan penuh atau tidak tersedia. Unduh backup dan coba lagi.');}
+  }
+  function renderSaved(){
+    const all=getInvoices();
+    const root=$('savedList');
+    root.innerHTML='';
+    if(!all.length){root.innerHTML='<p class="muted">Belum ada invoice tersimpan.</p>';return;}
+    all.forEach(inv=>{
+      const el=document.createElement('div');el.className='saved';
+      const info=document.createElement('div');
+      info.innerHTML=`<strong>${safe(inv.number)} · ${safe(inv.client||'Tanpa nama')}</strong><small>${safe(inv.date||'')} · ${rupiah(inv.total||0)}</small>`;
+      const actions=document.createElement('div');actions.className='saved-actions';
+      const open=document.createElement('button');open.className='secondary';open.textContent='Buka';open.onclick=()=>loadInvoice(inv);
+      const del=document.createElement('button');del.className='danger';del.textContent='Hapus';del.onclick=()=>{
+        if(!confirm(`Hapus invoice ${inv.number}?`)) return;
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(getInvoices().filter(x=>x.id!==inv.id)));
+        renderSaved();setStatus('Invoice dihapus.');
+      };
+      actions.append(open,del);el.append(info,actions);root.append(el);
+    });
+  }
+  function formatDate(s){
+    if(!s)return '-';
+    const d=new Date(s+'T00:00:00');
+    return d.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  }
+  async function makePDF(){
+    const inv=snapshot();
+    if(!inv.client){setStatus('Isi nama klien terlebih dahulu sebelum membuat PDF.');$('client').focus();return;}
+    if(!window.jspdf?.jsPDF){setStatus('Fitur PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman.');return;}
+    try{
+      const {jsPDF}=window.jspdf;
+      const doc=new jsPDF({unit:'mm',format:'a4'});
+      const left=18, right=192, width=right-left;
+      let y=20;
+      doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text(inv.business||'Nandur Nuansa',left,y);
+      doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text('INVOICE',right,y,{align:'right'});
+      y+=10;doc.setFontSize(10);
+      doc.text(`Nomor: ${inv.number}`,left,y);doc.text(`Tanggal: ${formatDate(inv.date)}`,right,y,{align:'right'});
+      y+=6;doc.text(`Klien: ${inv.client}`,left,y);
+      if(inv.phone){y+=6;doc.text(`WhatsApp: ${inv.phone}`,left,y);}
+      y+=6;doc.text(`Batas pembayaran: ${formatDate(inv.due)}`,left,y);
+      y+=12;
+      doc.setFillColor(234,241,235);doc.rect(left,y,width,9,'F');
+      doc.setFont('helvetica','bold');doc.text('Deskripsi',left+3,y+6);
+      doc.text('Qty',132,y+6,{align:'right'});doc.text('Harga',158,y+6,{align:'right'});doc.text('Jumlah',right-3,y+6,{align:'right'});
+      y+=15;doc.setFont('helvetica','normal');
+      inv.items.forEach(item=>{
+        const desc=doc.splitTextToSize(item.description||'Layanan',95);
+        const rowH=Math.max(7,desc.length*5);
+        if(y+rowH>265){doc.addPage();y=20;}
+        doc.text(desc,left+3,y);
+        doc.text(String(item.qty),132,y,{align:'right'});
+        doc.text(rupiah(item.price).replace('Rp','Rp '),158,y,{align:'right'});
+        doc.text(rupiah(item.qty*item.price).replace('Rp','Rp '),right-3,y,{align:'right'});
+        y+=rowH+2;
+      });
+      y+=5;doc.setDrawColor(220,225,220);doc.line(105,y,right,y);y+=8;
+      const line=(label,value,bold=false)=>{
+        doc.setFont('helvetica',bold?'bold':'normal');
+        doc.text(label,132,y);doc.text(rupiah(value),right-3,y,{align:'right'});y+=7;
+      };
+      line('Subtotal',inv.subtotal);line('Diskon',inv.discount);line('Total',inv.total,true);line('Sudah dibayar',inv.paid);line('Sisa pembayaran',inv.remaining,true);
+      if(inv.notes){
+        y+=5;doc.setFont('helvetica','bold');doc.text('Catatan',left,y);y+=6;
+        doc.setFont('helvetica','normal');doc.splitTextToSize(inv.notes,width).forEach(t=>{if(y>275){doc.addPage();y=20;}doc.text(t,left,y);y+=5;});
+      }
+      y=Math.min(y+12,285);doc.setFontSize(9);doc.setTextColor(100);doc.text('Terima kasih telah mempercayakan kebutuhan Anda kepada kami.',left,y);
+      const blob=doc.output('blob');
+      const filename=`Invoice-${inv.number.replace(/[^a-z0-9_-]/gi,'-')}.pdf`;
+      const file=new File([blob],filename,{type:'application/pdf'});
+      if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+        try{await navigator.share({files:[file],title:filename});setStatus('Menu berbagi PDF dibuka. Pilih Simpan ke File jika tersedia.');return;}
+        catch(err){if(err.name==='AbortError'){setStatus('Berbagi dibatalkan.');return;}}
+      }
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      setStatus('PDF dibuat. Jika tidak otomatis tersimpan, buka menu berbagi atau coba melalui Safari.');
+    }catch(err){console.error(err);setStatus('PDF gagal dibuat. Coba muat ulang halaman dan ulangi.');}
+  }
+  function shareWhatsApp(){
+    const inv=snapshot();
+    if(!inv.client){setStatus('Isi nama klien terlebih dahulu.');$('client').focus();return;}
+    const message=[
+      `Halo ${inv.client}, berikut rincian invoice dari ${inv.business}.`,
+      `Nomor: ${inv.number}`,
+      `Tanggal: ${formatDate(inv.date)}`,
+      ...inv.items.map(x=>`• ${x.description||'Layanan'} (${x.qty} x ${rupiah(x.price)}) = ${rupiah(x.qty*x.price)}`),
+      `Subtotal: ${rupiah(inv.subtotal)}`,
+      `Diskon: ${rupiah(inv.discount)}`,
+      `Total: ${rupiah(inv.total)}`,
+      `Sudah dibayar: ${rupiah(inv.paid)}`,
+      `Sisa pembayaran: ${rupiah(inv.remaining)}`,
+      inv.due?`Batas pembayaran: ${formatDate(inv.due)}`:'',
+      inv.notes?`Catatan: ${inv.notes}`:'',
+      'Terima kasih.'
+    ].filter(Boolean).join('\n');
+    const digits=inv.phone.replace(/\D/g,'').replace(/^0/,'62');
+    const url=digits?`https://wa.me/${digits}?text=${encodeURIComponent(message)}`:`https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(url,'_blank','noopener');
+  }
+  function resetForm(){
+    if(!confirm('Mulai invoice baru? Pastikan invoice sebelumnya sudah disimpan.'))return;
+    currentId=null;$('number').value=newNumber();$('date').value=today();$('due').value='';
+    $('client').value='';$('phone').value='';$('business').value='Nandur Nuansa';
+    $('discount').value=0;$('paid').value=0;$('notes').value='';
+    $('items').innerHTML='';addItemRow();calculate();setStatus('Form invoice baru siap.');
+  }
+  $('addItem').addEventListener('click',()=>addItemRow());
+  ['discount','paid'].forEach(id=>$(id).addEventListener('input',calculate));
+  $('save').addEventListener('click',saveInvoice);
+  $('pdf').addEventListener('click',makePDF);
+  $('whatsapp').addEventListener('click',shareWhatsApp);
+  $('reset').addEventListener('click',resetForm);
+  $('backup').addEventListener('click',()=>{
+    const data=JSON.stringify(getInvoices(),null,2);
+    const blob=new Blob([data],{type:'application/json'});
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');
+    a.href=url;a.download='backup-nandur-nuansa-invoice.json';a.click();URL.revokeObjectURL(url);
+    setStatus('File backup disiapkan.');
+  });
+  $('restore').addEventListener('click',()=>$('restoreFile').click());
+  $('restoreFile').addEventListener('change',async e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    try{
+      const parsed=JSON.parse(await file.text());
+      if(!Array.isArray(parsed))throw new Error('Format tidak sesuai');
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed));renderSaved();setStatus('Backup berhasil dipulihkan.');
+    }catch{setStatus('Backup tidak bisa dibaca. Pilih file backup Nandur Invoice yang benar.');}
+    e.target.value='';
+  });
+  $('number').value=newNumber();$('date').value=today();addItemRow();renderSaved();
+})();
 </script>
-</body></html>
+</body>
+</html>

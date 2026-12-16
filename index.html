@@ -180,7 +180,53 @@ function previewHTML(inv){
  return `<div class="preview-top"><div><h3>${esc(settings.name||'Nandur')}</h3><div style="font-size:11px;color:#666">${esc(settings.info||'')}</div>${settings.phone?`<div style="font-size:11px;color:#666">${esc(settings.phone)}</div>`:''}</div><div style="text-align:right"><div class="inv-title">INVOICE</div><div style="font-size:11px;color:#666">${esc(inv.number)}</div><div style="font-size:11px;color:#666">${esc(inv.date)}</div></div></div><div style="margin-top:18px;font-size:12px"><b>DITAGIHKAN KEPADA</b><div style="margin-top:5px">${esc(inv.client)}</div><div style="color:#666">${esc(inv.phone||'')}</div><div style="color:#666">${esc(inv.address||'')}</div></div><table><thead><tr><th>Deskripsi</th><th>Jumlah</th></tr></thead><tbody>${rows}</tbody></table><div style="width:min(100%,270px);margin:15px 0 0 auto"><div class="sumrow"><span>Subtotal</span><b>${money(c.sub)}</b></div><div class="sumrow"><span>Diskon</span><b>−${money(c.discount)}</b></div><div class="sumrow total"><span>Total</span><span>${money(c.total)}</span></div><div class="sumrow"><span>DP / dibayar</span><b>${money(c.paid)}</b></div><div class="sumrow" style="font-weight:800"><span>Sisa</span><b>${money(c.due)}</b></div></div><div class="preview-foot">${esc(inv.notes||'')}\n\n${esc(settings.name||'Nandur')} · ${esc(settings.info||'')}</div>`;
 }
 function updatePreview(){let inv=snapshot();$('previewContent').innerHTML=previewHTML(inv)}
-$('pdfBtn').onclick=()=>{let inv=snapshot();$('printRoot').innerHTML=`<div class="preview">${previewHTML(inv)}</div>`;$('printRoot').classList.remove('hidden');window.print();setTimeout(()=>$('printRoot').classList.add('hidden'),500)};
+
+$('pdfBtn').onclick=()=>{
+  const inv=snapshot();
+  const w=window.open('','_blank');
+
+  if(!w){
+    toast('Izinkan pembukaan halaman baru');
+    return;
+  }
+
+  w.document.open();
+  w.document.write(`
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>Invoice ${esc(inv.number)}</title>
+      <style>
+        body{
+          font-family:Arial,sans-serif;
+          padding:24px;
+          color:#171717;
+          background:white;
+        }
+        .preview{max-width:760px;margin:auto}
+        @media print{
+          @page{size:A4;margin:18mm}
+          body{padding:0}
+        }
+      </style>
+    </head>
+    <body>
+      <div class="preview">
+        ${previewHTML(inv)}
+      </div>
+      <script>
+        window.onload=()=>{
+          setTimeout(()=>window.print(),500);
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+  w.document.close();
+};
+
 function shareText(inv){let c=calc(inv);return `Halo ${inv.client||''}, berikut invoice dari ${settings.name||'Nandur'}.\n\nNomor: ${inv.number}\nTanggal: ${inv.date}\nTotal: ${money(c.total)}\nDibayar: ${money(c.paid)}\nSisa pembayaran: ${money(c.due)}\n\n${inv.items.map(x=>`• ${x.name} (${x.qty} x ${money(x.price)})`).join('\n')}\n\n${inv.notes||''}`}
 async function shareInvoice(inv){let msg=shareText(inv);if(inv.phone){let phone=inv.phone.replace(/\D/g,'').replace(/^0/,'62');window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank')}else if(navigator.share){try{await navigator.share({title:'Invoice '+inv.number,text:msg})}catch(e){}}else{window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}}
 $('waBtn').onclick=()=>shareInvoice(snapshot());
